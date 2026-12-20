@@ -11,6 +11,8 @@
   <a href="README.zh-CN.md"><strong>简体中文</strong></a>
 </p>
 
+> **UBITS fork.** This is [UBITS](https://ubits.tech)'s fork of [HKUDS/OpenHarness](https://github.com/HKUDS/OpenHarness) (MIT). All credit for OpenHarness goes to its original authors. This fork adds an **agent bridge** that lets OpenHarness, [OpenAI Codex CLI](https://github.com/openai/codex) and Claude Code call each other over MCP (`oh mcp serve`, `oh mcp serve-agents`, a working `--mcp-config`). See [docs/AGENT_BRIDGE.md](docs/AGENT_BRIDGE.md).
+
 **OpenHarness** delivers core lightweight agent infrastructure: tool-use, skills, memory, and multi-agent coordination.
 
 **ohmo** is a personal AI agent built on OpenHarness — not another chatbot, but an assistant that actually works for you over long sessions. Chat with ohmo in Feishu / Slack / Telegram / Discord, and it forks branches, writes code, runs tests, and opens PRs on its own. ohmo runs on your existing Claude Code or Codex subscription — no extra API key needed.

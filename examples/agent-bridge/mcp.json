@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "agents": { "type": "stdio", "command": "openharness-agents-mcp", "args": [] }
+  }
+}

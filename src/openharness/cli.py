@@ -802,6 +802,22 @@ def mcp_list() -> None:
         print(f"  {name}: {transport}")
 
 
+@mcp_app.command("serve")
+def mcp_serve() -> None:
+    """Run OpenHarness itself as an MCP server (stdio) for Codex, Claude, etc."""
+    from openharness.mcp.server import main as serve_main
+
+    serve_main()
+
+
+@mcp_app.command("serve-agents")
+def mcp_serve_agents() -> None:
+    """Run an MCP server exposing Codex CLI and Claude Code as tools (stdio)."""
+    from openharness.mcp.agents_bridge import main as serve_main
+
+    serve_main()
+
+
 @mcp_app.command("add")
 def mcp_add(
     name: str = typer.Argument(..., help="Server name"),
@@ -2470,6 +2486,14 @@ def main(
 
     if dangerously_skip_permissions:
         permission_mode = "full_auto"
+    if mcp_config:
+        from openharness.mcp.config import export_cli_mcp_servers, parse_mcp_config_sources
+
+        try:
+            export_cli_mcp_servers(parse_mcp_config_sources(mcp_config))
+        except ValueError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            raise typer.Exit(1)
 
     # Apply --theme override to settings
     if theme:

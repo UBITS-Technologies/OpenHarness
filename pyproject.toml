@@ -50,6 +50,8 @@ openharness = "openharness.cli:app"
 oh = "openharness.cli:app"
 openh = "openharness.cli:app"
 ohmo = "ohmo.cli:app"
+openharness-mcp = "openharness.mcp.server:main"
+openharness-agents-mcp = "openharness.mcp.agents_bridge:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/openharness", "ohmo"]

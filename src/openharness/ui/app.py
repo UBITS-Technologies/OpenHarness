@@ -228,6 +228,7 @@ async def run_print_mode(
 
     collected_text = ""
     events_list: list[dict] = []
+    collected_errors: list[str] = []
 
     try:
         async def _print_system(message: str) -> None:
@@ -269,6 +270,7 @@ async def run_print_mode(
                     print(json.dumps(obj), flush=True)
                     events_list.append(obj)
             elif isinstance(event, ErrorEvent):
+                collected_errors.append(event.message)
                 if output_format == "text":
                     print(event.message, file=sys.stderr)
                 elif output_format == "stream-json":
@@ -317,6 +319,9 @@ async def run_print_mode(
 
         if output_format == "json":
             result = {"type": "result", "text": collected_text.strip()}
+            if collected_errors:
+                # Surface errors instead of returning an empty, silent result.
+                result["errors"] = collected_errors
             print(json.dumps(result))
     finally:
         await close_runtime(bundle)
