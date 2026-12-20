@@ -1,0 +1,16 @@
+OpenHarness — UBITS fork
+=========================
+
+This repository is a fork of OpenHarness by HKUDS
+(https://github.com/HKUDS/OpenHarness), licensed under the MIT License
+(see LICENSE). The original copyright and license notice are retained.
+
+Modifications by UBITS LIMITED (https://ubits.tech):
+  - src/openharness/mcp/server.py        OpenHarness as an MCP server
+  - src/openharness/mcp/agents_bridge.py Codex CLI / Claude Code as MCP tools
+  - src/openharness/mcp/config.py        working --mcp-config flag
+  - src/openharness/ui/app.py            errors included in --output-format json
+  - docs/AGENT_BRIDGE.md, examples/agent-bridge/, tests for the above
+
+The bridge invokes, but does not include, OpenAI Codex CLI
+(https://github.com/openai/codex, Apache-2.0) and Anthropic's Claude Code.
